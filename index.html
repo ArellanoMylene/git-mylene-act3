@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kdrama Recommendation</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg:   #0d1b2a;   
+    --card: #1b263b; 
+    --line: #415a77;   
+    --mist: #778da9;   
+    --text: #e0e1dd;  
+    --glow: #8ab6d6;   
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  
+  header {
+    text-align: center;
+    padding: 70px 20px 90px;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  }
+  header h1 {
+    font-size: 2.8rem;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #e0e1dd, #8ab6d6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  header p { color: var(--mist); margin-top: 8px; }
+  .badge {
+    display: inline-block;
+    margin-top: 18px;
+    background: rgba(138,182,214,.15);
+    border: 1px solid rgba(138,182,214,.35);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: .85rem;
+    color: var(--glow);
+  }
+
+  
+  main { max-width: 1000px; margin: -40px auto 40px; padding: 0 20px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-10px);
+    border-color: var(--glow);
+    box-shadow: 0 18px 40px rgba(138,182,214,.25);
+  }
+
+  .poster {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+  }
+  .emoji { transition: transform .35s ease; }
+  
+  .card:hover .emoji { transform: scale(1.3) rotate(-8deg); }
+
+  .rating {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: rgba(13,27,42,.75);
+    color: #ffd166;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: .8rem;
+    font-weight: bold;
+  }
+
+  .info { padding: 20px 22px 24px; }
+  .info h2 { font-size: 1.15rem; color: #fff; margin-bottom: 6px; }
+  .meta { font-size: .82rem; color: var(--mist); margin-bottom: 10px; }
+
+  .desc {
+    font-size: .9rem;
+    color: #b9c4d0;
+    max-height: 0; opacity: 0; overflow: hidden;
+    transition: max-height .4s ease, opacity .4s ease;
+  }
+  
+  .card:hover .desc { max-height: 120px; opacity: 1; }
+
+  .tag {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: .72rem;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: var(--glow);
+    border: 1px solid var(--line);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  
+  .p1 { background: linear-gradient(135deg, #14283c, #2c5364); }
+  .p2 { background: linear-gradient(135deg, #1b263b, #415a77); }
+  .p3 { background: linear-gradient(135deg, #0f2027, #203a43); }
+  .p4 { background: linear-gradient(135deg, #22334a, #526781); }
+  .p5 { background: linear-gradient(135deg, #16324f, #3b6ea5); }
+  .p6 { background: linear-gradient(135deg, #24344d, #6b8cae); }
+
+  footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: var(--mist);
+    font-size: .9rem;
+  }
+
+  @media (max-width: 600px) { header h1 { font-size: 2rem; } }
+</style>
+</head>
+<body>
+
+  <header>
+    <h1>Kdrama Recommendation</h1>
+    <p>Hand-picked Korean dramas for your next binge night 🌧️💙</p>
+    <span class="badge">6 Must-Watch Titles • Updated 2026</span>
+  </header>
+
+  <main>
+    <div class="grid">
+
+      <article class="card">
+        <div class="poster p1"><span class="emoji">🪂</span><span class="rating">★ 9.1</span></div>
+        <div class="info">
+          <h2>Crash Landing on You</h2>
+          <p class="meta">2019 • 16 Episodes • Romance / Drama</p>
+          <p class="desc">A South Korean heiress crash-lands in North Korea and falls for a stoic army captain who hides her.</p>
+          <span class="tag">Must Watch</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="poster p2"><span class="emoji">☂️</span><span class="rating">★ 8.6</span></div>
+        <div class="info">
+          <h2>Goblin</h2>
+          <p class="meta">2016 • 16 Episodes • Fantasy / Romance</p>
+          <p class="desc">An immortal goblin searches for his destined bride — the only one who can end his endless life.</p>
+          <span class="tag">Classic</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="poster p3"><span class="emoji">🕴️</span><span class="rating">★ 8.4</span></div>
+        <div class="info">
+          <h2>Vincenzo</h2>
+          <p class="meta">2021 • 20 Episodes • Thriller / Dark Comedy</p>
+          <p class="desc">A Korean-Italian mafia consigliere returns to Seoul and serves villain-style justice to corrupt elites.</p>
+          <span class="tag">Dark Comedy</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="poster p4"><span class="emoji">🐋</span><span class="rating">★ 8.7</span></div>
+        <div class="info">
+          <h2>Extraordinary Attorney Woo</h2>
+          <p class="meta">2022 • 16 Episodes • Legal / Heartwarming</p>
+          <p class="desc">A brilliant rookie lawyer on the autism spectrum solves courtroom cases in her own creative way.</p>
+          <span class="tag">Heartwarming</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="poster p5"><span class="emoji">👑</span><span class="rating">★ 9.0</span></div>
+        <div class="info">
+          <h2>Queen of Tears</h2>
+          <p class="meta">2024 • 16 Episodes • Melodrama / Romance</p>
+          <p class="desc">A crisis-hit chaebol couple rediscovers their love just when it seems too late.</p>
+          <span class="tag">Trending</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="poster p6"><span class="emoji">🦋</span><span class="rating">★ 8.7</span></div>
+        <div class="info">
+          <h2>It's Okay to Not Be Okay</h2>
+          <p class="meta">2020 • 16 Episodes • Healing / Romance</p>
+          <p class="desc">A caregiver and an anti-social children's book author heal each other's emotional wounds.</p>
+          <span class="tag">Healing</span>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    Made with 💙 for rainy nights — which one will you watch first?
+  </footer>
+
+</body>
+</html>
